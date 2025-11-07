@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Accessible Semantic Page — Example Site</title>
+    <meta name="description" content="Example accessible HTML5 page using semantic tags, accessibility best practices, and beginner-friendly SEO.">
+    <link rel="canonical" href="https://example.com/">
+    <meta name="robots" content="index, follow">
+    <!-- Open Graph for basic social preview -->
+    <meta property="og:title" content="Accessible Semantic Page — Example Site">
+    <meta property="og:description" content="Example accessible HTML5 page using semantic tags and SEO best practices.">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Structured data (JSON-LD) for SEO: Organization + Page -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Accessible Semantic Page — Example Site",
+      "description": "Example accessible HTML5 page using semantic tags and SEO best practices.",
+      "url": "https://example.com/"
+    }
+    </script>
+  </head>
+  <body>
+    <!-- Skip link for keyboard users -->
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header" role="banner">
+      <div class="container">
+        <h1 class="site-title">Example Site</h1>
+        <p class="site-tagline">Accessible HTML5 + semantic layout demo</p>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <div class="hero" role="region" aria-label="Intro">
+      <div class="container">
+        <h2 id="home">Welcome</h2>
+        <p>This page demonstrates semantic HTML5 structure, basic accessibility best practices, and beginner-friendly SEO principles.</p>
+      </div>
+    </div>
+
+    <main id="main" class="site-main" role="main">
+      <div class="container grid">
+        <article class="content" aria-labelledby="article-title">
+          <h2 id="article-title">Main Article: Why semantics matter</h2>
+          <p>Using semantic elements such as <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, and <code>&lt;footer&gt;</code> gives screen readers and search engines a meaningful structure to follow. Proper heading order and ARIA labels improve navigation.</p>
+
+          <section aria-labelledby="section-1">
+            <h3 id="section-1">Accessibility highlights</h3>
+            <ul>
+              <li>Language declared on the <code>&lt;html&gt;</code> element.</li>
+              <li>Skip link at the top for keyboard users.</li>
+              <li>Descriptive link text and image <code>alt</code> attributes.</li>
+              <li>Logical heading order (one <code>&lt;h1&gt;</code>, then <code>&lt;h2&gt;</code>/<code>&lt;h3&gt;</code>).</li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="section-2">
+            <h3 id="section-2">SEO basics included</h3>
+            <p>Title, meta description, canonical link, and JSON-LD structured data help search engines index and display rich snippets for your page.</p>
+          </section>
+
+          <figure>
+            <img src="https://via.placeholder.com/600x240" alt="Illustration of semantic layout" width="600" height="240">
+            <figcaption>Figure: Example semantic layout illustration.</figcaption>
+          </figure>
+        </article>
+
+        <aside class="sidebar" aria-labelledby="sidebar-title">
+          <h2 id="sidebar-title">Quick links</h2>
+          <form role="search" aria-label="Site search" action="/search" method="get">
+            <label for="q">Search this site</label>
+            <input id="q" name="q" type="search" placeholder="Search...">
+            <button type="submit">Search</button>
+          </form>
+
+          <nav aria-label="Related pages">
+            <ul>
+              <li><a href="#about">About this demo</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </nav>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="container">
+        <p>&copy; <time datetime="2025">2025</time> Example Site. All rights reserved.</p>
+        <nav aria-label="Footer navigation">
+          <ul>
+            <li><a href="#privacy">Privacy</a></li>
+            <li><a href="#terms">Terms</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

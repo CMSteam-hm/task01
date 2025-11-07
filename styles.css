@@ -1,0 +1,134 @@
+/* Basic responsive layout and accessible focus styles */
+:root{
+  /* Default (cool) palette - used when no theme attribute is set */
+  --bg: #fbfcfd;            /* very light blue-gray background */
+  --surface: #f4f7fa;       /* subtle surface for cards/sidebars */
+  --text: #0f1721;          /* dark slate for high readability */
+  --muted: #51626d;         /* muted text for secondary info */
+  --accent: #1e7be6;        /* primary brand/accent blue */
+  --accent-strong: #005bb5; /* stronger blue for headings/links */
+  --header-bg-start: #f6f9ff;/* header gradient start */
+  --header-bg-end: #eef6ff;  /* header gradient end */
+  --footer-bg-start: #eef3f8;/* footer gradient start */
+  --footer-bg-end: #e3eaf2;  /* footer gradient end */
+  --container:1100px;
+
+  /* Warm palette variables (use by adding data-theme="warm" to <html> or body) */
+  --warm-bg: #fff8f3;
+  --warm-surface: #fff3ea;
+  --warm-text: #2b1f14;
+  --warm-muted: #6b584b;
+  --warm-accent: #d35400;
+  --warm-accent-strong: #b33f00;
+  --warm-header-start: #fff6ef;
+  --warm-header-end: #fff2ea;
+  --warm-footer-start: #fff2ea;
+  --warm-footer-end: #f8efe6;
+
+  /* Dark palette variables (use by adding data-theme="dark" or via prefers-color-scheme) */
+  --dark-bg: #0b0f14;
+  --dark-surface: #0f1419;
+  --dark-text: #e6eef6;
+  --dark-muted: #9fb0bf;
+  --dark-accent: #4aa3ff;
+  --dark-accent-strong: #1e88ff;
+  --dark-header-start: #0e1419;
+  --dark-header-end: #0b1216;
+  --dark-footer-start: #081017;
+  --dark-footer-end: #061018;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  line-height:1.5;
+  color:var(--text);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
+.container{max-width:var(--container);margin:0 auto;padding:1rem}
+.site-header{
+  background: linear-gradient(90deg, var(--header-bg-start), var(--header-bg-end));
+  padding:1rem 0;
+  border-bottom:1px solid rgba(15,23,33,0.06);
+}
+.site-title{margin:0;font-size:1.25rem;color:var(--text)}
+.site-tagline{margin:0;color:var(--muted);font-size:0.9rem}
+.primary-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:1rem}
+.primary-nav a{color:var(--accent-strong);text-decoration:none}
+.primary-nav a:hover, .primary-nav a:focus{color:var(--accent);text-decoration:underline}
+.hero{background:linear-gradient(90deg, #f8fbff, var(--bg));padding:2rem 0;color:var(--text)}
+.grid{display:grid;grid-template-columns:1fr 320px;gap:2rem;align-items:start}
+.content h2{font-size:1.25rem;margin-top:0;color:var(--accent-strong)}
+.sidebar{background:var(--surface);border-left:1px solid rgba(15,23,33,0.04);padding:1rem}
+.site-footer{
+  background: linear-gradient(90deg, var(--footer-bg-start), var(--footer-bg-end));
+  padding:1rem 0;margin-top:2rem;color:var(--muted);
+}
+.site-footer a{color:var(--accent-strong)}
+
+/* Theme helpers: allow easy switching by using data-theme attribute on <html> or <body> */
+html[data-theme="warm"], body[data-theme="warm"]{
+  --bg: var(--warm-bg);
+  --surface: var(--warm-surface);
+  --text: var(--warm-text);
+  --muted: var(--warm-muted);
+  --accent: var(--warm-accent);
+  --accent-strong: var(--warm-accent-strong);
+  --header-bg-start: var(--warm-header-start);
+  --header-bg-end: var(--warm-header-end);
+  --footer-bg-start: var(--warm-footer-start);
+  --footer-bg-end: var(--warm-footer-end);
+}
+
+html[data-theme="dark"], body[data-theme="dark"]{
+  --bg: var(--dark-bg);
+  --surface: var(--dark-surface);
+  --text: var(--dark-text);
+  --muted: var(--dark-muted);
+  --accent: var(--dark-accent);
+  --accent-strong: var(--dark-accent-strong);
+  --header-bg-start: var(--dark-header-start);
+  --header-bg-end: var(--dark-header-end);
+  --footer-bg-start: var(--dark-footer-start);
+  --footer-bg-end: var(--dark-footer-end);
+}
+
+/* Respect user's system dark-mode preference by default */
+@media (prefers-color-scheme: dark) {
+  :root{
+    --bg: var(--dark-bg);
+    --surface: var(--dark-surface);
+    --text: var(--dark-text);
+    --muted: var(--dark-muted);
+    --accent: var(--dark-accent);
+    --accent-strong: var(--dark-accent-strong);
+    --header-bg-start: var(--dark-header-start);
+    --header-bg-end: var(--dark-header-end);
+    --footer-bg-start: var(--dark-footer-start);
+    --footer-bg-end: var(--dark-footer-end);
+  }
+}
+
+/* Accessibility: visible focus and skip link */
+.skip-link{
+  position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden;
+}
+.skip-link:focus,
+.skip-link:active{
+  position:static;left:0;top:0;width:auto;height:auto;padding:0.5rem 1rem;background:var(--accent);color:#fff;text-decoration:none;z-index:1000
+}
+a:focus{outline:3px solid #ffb84d;outline-offset:3px}
+input:focus,button:focus{outline:3px solid #ffb84d;outline-offset:3px}
+
+/* Responsive */
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .primary-nav ul{flex-wrap:wrap}
+}
+
+/* Improve readability for users with low vision */
+@media (prefers-contrast: more){
+  :root{--text:#000}
+}
